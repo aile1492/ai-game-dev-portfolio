@@ -75,14 +75,14 @@ Cocos Creator(JavaScript) 클라이언트와 C++ 서버로 50종 이상의 상�
 ### 그 외 공개 프로젝트
 - **Sweet Crunch**: 100레벨 매치-3 웹 게임 (`Game QA Agent` 검증 대상) → [웹에서 실행](https://aile1492.github.io/sweet-crunch/) · [GitHub](https://github.com/aile1492/sweet-crunch)
 - **2048 Puzzle**: Godot 4 정적 타입 로직·화면 분리 및 단위 테스트 → [웹에서 실행](https://aile1492.github.io/2048-puzzle-web) · [GitHub](https://github.com/aile1492/2048-puzzle)
-- **Code Search Agent**: Tree-sitter 구조 청킹 + ONNX Runtime 의미 검색 + Next.js SSE 답변 → [상세 문서](docs/projects/code-search-agent.md) · [GitHub](https://github.com/aile1492/code-search-agent)
+- **Code Search Agent**: Tree-sitter 구조 청킹 + ChromaDB 의미 검색 + Next.js SSE 답변 → [상세 문서](docs/projects/code-search-agent.md) · [GitHub](https://github.com/aile1492/code-search-agent)
 - **AI Research Agent**: LangGraph 5단계 자율 조사 웹 앱 (Vercel·Render 배포) → [상세 문서](docs/projects/ai-research-agent.md) · [라이브 데모](https://ai-research-agent-nine-ashy.vercel.app) · [GitHub](https://github.com/aile1492/ai-research-agent)
 
 ---
 
 ## 사용 기술
 
-- **AI Tooling · QA**: Python, TypeScript, Playwright, ADB, MCP, LangGraph, FastAPI, Tree-sitter, ChromaDB, ONNX Runtime, GitHub Actions, Claude · Codex · Gemini
+- **AI Tooling · QA**: Python, TypeScript, Playwright, ADB, MCP, LangGraph, FastAPI, Tree-sitter, ChromaDB, GitHub Actions, Claude · Codex · Gemini
 - **클라이언트 · 서버 (8년+)**: C++, JavaScript, TypeScript, Cocos Creator, Visual Studio, Android Studio, Xcode
 - **성능 최적화**: OpenSL 오디오, PCM LRU, Android ETC1, JS 메모리 분석, 초기 스크립트 분할
 - **개인 게임 제작**: Godot 4, GDScript, Phaser 3, ComfyUI
