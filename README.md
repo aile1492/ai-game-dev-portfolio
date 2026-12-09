@@ -1,120 +1,98 @@
-# AI Game Development Portfolio
+# Game AI Tooling & Senior Game Client Portfolio
 
-게임 클라이언트 개발 경험을 바탕으로, AI와 함께 게임을 기획하고 구현한 과정과 게임 제작에서 발견한 반복 업무를 개발 도구로 확장한 경험을 정리한 포트폴리오입니다.
+8년 7개월간 상용 게임 클라이언트·서버 개발과 라이브 운영을 하며 마주한 **성능 병목(메모리·로딩·ANR)**과 **반복 개발·QA 작업**을, 결정론적 검증 코드와 AI 에이전트로 해결한 기록을 정리한 포트폴리오입니다.
 
-이 저장소는 회사 내부 소스, 실제 운영 데이터, 민감한 게임 수치와 내부 파일명을 공개하지 않습니다. 공개 가능한 개인 프로젝트를 중심으로 문제, 구현 방식, 결과와 검증 근거를 설명합니다.
+이 저장소는 사내 소스 코드, 운영 데이터, 확률·보상·경제 수치, 내부 서비스·파일명을 공개하지 않습니다. 공개 가능한 개인 저장소와 일반화한 아키텍처·검증 사례를 중심으로 구성했습니다.
 
-## 한눈에 보는 경험
+## 한눈에 보는 핵심 성과
 
-- 상용 게임 클라이언트 개발 및 운영 경험 8년
-- 슬롯형 게임 콘텐츠 50종 이상 제작
-- Cocos Creator, JavaScript, C++, TypeScript 기반 실무 개발
-- AI와 협업해 만든 모바일 퍼즐 게임 **Word Bloom** Google Play 출시
-- Godot와 Phaser 3를 활용한 퍼즐 게임 제작
-- 게임 제작 경험을 QA 자동화, 코드 검색, 자료 조사 도구로 확장
+- **무인 실기기 회귀 QA 자동화**: 앱·소스 무수정 ADB raw 캡처(약 4배 가속) + 0-토큰 결정론 코어 + 예산형 AI 게이트로 AI 단독 자동화 대비 작업 시간 **30% 단축**
+- **저사양 Android/Fire TV 최적화 (실제 스토어 배포 완료)**: 메모리 **400MB → 240MB(40%↓)**, 첫 로비 진입 **10.5초 → 약 5초(약 52%↓)**
+- **재현 가능한 QA·포팅 에이전트**: `Game QA Agent`(10,000 보드 감사, 1,000 Run/Replay 100%, 조작 8→1회, CI 통과) 및 `Cocos Creator Porting Agent & MCP` 구현
+- **장기 라이브 게임 개발 & 단독 출시**: 8년 7개월 상용 클라이언트(Cocos/JS)·서버(C++) 50종+ 출시, 개인 게임 `Word Bloom` Google Play 출시
 
-## 대표 프로젝트: Word Bloom
+---
 
-기획부터 구현, 일부 그래픽 제작, 모바일 빌드와 Google Play 출시까지 혼자 진행한 단어 퍼즐 게임입니다.
+## 1. AI 개발 · QA 자동화 핵심 사례
+
+### 무인 실기기 회귀 QA 자동화 (Tool + AI 하이브리드)
+앱과 소스를 수정하지 않고 저사양 Android/Fire TV 기기에서 장시간 회귀 테스트와 메모리·로그 수집을 자동화한 도구입니다.
+
+- ADB `screencap` PNG(3,948.2ms) → raw 캡처(997.8ms, 약 4배 단축)
+- 반복 조작·카운터 감시·기지 팝업 판정은 0-토큰 결정론 코어 처리, 미지 화면 3개 게이트만 예산형 AI 호출
+- 불확실한 판정 시 입력 중단 및 유료 화면 재투입 차단(Fail-Closed)
+- `ai_driver` AI 단독 자동화 대비 작업 시간 **30% 단축**
+- [상세 사례 문서](docs/projects/unattended-device-qa-automation.md)
+
+### Game QA Agent
+`Sweet Crunch`의 100개 레벨을 대상으로 규칙 검사, Seed 기반 Simulation, Playwright 실제 브라우저 Action과 코드 근거 검색을 단일 요청으로 조정하는 공개 QA 에이전트입니다.
+
+- 개발용 오류 Benchmark 16개 사례 Precision·Recall 100% (개발 사례 한정)
+- 시작 상태 10,000개 감사(문제 0건, 재현율 100%), 전체 Run·Replay 각 1,000개(Replay 100%, 11.076초)
+- 동일 결과 Hash를 유지하면서 사용자 조작 단계를 **8회 → 1회(87.5%↓)**로 축소
+- README 500개 표기와 실제 100개 레벨 불일치를 탐지해 수정하고 회귀 Benchmark에 편입
+- 사용 기술: TypeScript, Playwright, OpenAI Responses API, GitHub Actions
+- [상세 문서](docs/projects/game-qa-agent.md) · [GitHub 저장소](https://github.com/aile1492/game-qa-agent) · [CI 실행 결과](https://github.com/aile1492/game-qa-agent/actions/workflows/qa.yml)
+
+### Cocos Creator 2.x → 3.8.8 Porting Agent & MCP
+복잡한 엔진 메이저 버전업을 LLM의 일회성 수정이 아니라, 독립 TypeScript Agent(조사·변경안·승인 검증·Worklog)와 Cocos Creator MCP(에디터 조회·공식 Web 빌드·Chrome 오류 수집)로 분리해 반복 검증한 프로토타입입니다.
+
+- 공식 중간 변환(2.4 경유 → 3.8.8 Import) 결과와 Agent 수정 결과 분리
+- 변경안 생성 후 원본 파일 변경 감지 시 적용 중단(승인 무결성 보장)
+- 사용 기술: TypeScript, Node.js, Cocos Creator 2.x/3.8.8, MCP, Chrome
+- [상세 문서](docs/projects/cocos-porting-agent-mcp.md) · [Notion 상세 사례](https://aile1492.notion.site/3c913eca6587813197fee72315aa3508)
+
+### 멀티에이전트 개발 워크플로 & 콘텐츠 제작 자동화
+- **멀티에이전트 교차 검증 하네스**: PM(설계·승인) · 구현 · 교차 모델 패밀리 리뷰 역할 분리, AST·그래프 기반 코드 탐색, 런타임 예외 로그 분석 체계화 → [상세 문서](docs/projects/multi-agent-dev-workflow.md)
+- **Game Content Automation Factory**: 기획서 파싱 → 클라 XML/JS·서버 C++/H 초안·등록·리스킨 자동화 설계 → [상세 문서](docs/projects/game-content-automation-factory.md)
+- **Game Content Knowledge Agent**: 확률·보상·운영 소스 자동 생성을 금지하고 근거와 수동 검토 경계를 분리한 제작 절차 → [상세 문서](docs/projects/game-content-knowledge-agent.md)
+
+---
+
+## 2. 저사양 디바이스 성능 · 안정성 최적화 (실무, 스토어 배포 완료)
+
+### Android · Fire TV 메모리 · 로딩 · ANR 최적화
+1~2GB 저사양 기기에서 발생한 메모리 누적, 오디오 종료 ANR, 10.5초 초기 진입 지연을 3개 계층에서 개선하고 실제 스토어에 배포했습니다.
+
+- **C++ Android 계층**: OpenSL 오디오 종료를 전용 직렬 teardown 워커로 분리, PCM 캐시 16MiB 바이트 상한 LRU 도입
+- **JS 수명주기 계층**: 공용 UI·사운드·노드 풀러 및 200여 개 콘텐츠 스크립트의 누수 패턴 전수 감사·수정
+- **에셋·로딩 계층**: Android ETC1 압축 자동 토글·복원, 빈 아틀라스 방지 가드, 초기 스크립트 로딩 분할
+- **성과**: 메모리 **400MB → 240MB(40%↓)**, 첫 로비 진입 **10.5초 → 약 5초(약 52%↓)**, **스토어 배포 완료**
+- [상세 사례 문서](docs/projects/low-ram-mobile-tv-optimization.md)
+
+---
+
+## 3. 공개 AI 도구 (코드 검색 · 리서치 · 엔진 로그 점검)
+
+- **Code Search Agent**: Tree-sitter 다언어 구조 청킹 + ChromaDB 의미 검색 + AI Rerank + SSE 스트리밍 → [상세 문서](docs/projects/code-search-agent.md) · [GitHub](https://github.com/aile1492/code-search-agent)
+- **AI Research Agent**: LangGraph StateGraph 5단계 자율 조사 + 반복 상한·재시도·폴백 + Vercel/Render 배포 → [상세 문서](docs/projects/ai-research-agent.md) · [라이브 데모](https://ai-research-agent-nine-ashy.vercel.app) · [GitHub](https://github.com/aile1492/ai-research-agent)
+- **UE5 Pipeline Health Agent (보조 프로젝트)**: Epic `Stack O Bot` 공식 샘플의 설정·로그 읽기 전용 점검(`ExitCode=1` 탐지, pytest 11개 통과). Unreal Engine 실무 경력이 아닌 개인 학습·도구 제작 경험 → [상세 문서](docs/projects/ue5-pipeline-health-agent.md) · [GitHub](https://github.com/aile1492/ue5-pipeline-health-agent)
+
+---
+
+## 4. 직접 완성한 게임 프로젝트
+
+### Word Bloom (Google Play 출시)
+기획, 단어 퍼즐 규칙, 화면 흐름, 저장, ComfyUI 일부 그래픽 흐름, AdMob·Google Play Billing, Android 빌드와 스토어 출시까지 단독 진행한 모바일 퍼즐 게임입니다.
 
 ![Word Bloom 게임 화면](https://raw.githubusercontent.com/aile1492/word-bloom/main/screenshots/02_gameplay.png)
 
-- 단어 퍼즐 규칙과 글자 배치 방식 구현
-- 홈, 게임, 일시정지, 결과 화면의 흐름 구성
-- 게임 진행 상황과 사용자 설정 저장
-- 모바일 화면과 Android 빌드 대응
-- ComfyUI를 활용한 일부 그래픽 제작
-- AI를 기획, 구현 보조, 코드 검토와 문서화에 활용
+- 사용 기술: Godot 4.6, GDScript, ComfyUI, AdMob, Google Play Billing
+- [Google Play](https://play.google.com/store/apps/details?id=com.wordbloom.game) · [GitHub 저장소](https://github.com/aile1492/word-bloom)
 
-[Google Play에서 보기](https://play.google.com/store/apps/details?id=com.wordbloom.game) · [GitHub 저장소 보기](https://github.com/aile1492/word-bloom)
+### Sweet Crunch & 2048 Puzzle
+- **Sweet Crunch**: TypeScript, Phaser 3 기반 5단계 규칙 조합 100레벨 매치-3 (`Game QA Agent` 테스트 대상) → [GitHub](https://github.com/aile1492/sweet-crunch)
+- **2048 Puzzle**: Godot 4.6 정적 타입 GDScript, 로직·화면 분리 및 단위 테스트 → [웹 실행](https://aile1492.github.io/2048-puzzle-web) · [GitHub](https://github.com/aile1492/2048-puzzle)
+- [게임 프로젝트 상세 설명](docs/projects/supporting-game-projects.md)
 
-## AI와 함께 만든 게임
-
-### Sweet Crunch
-
-같은 그림의 블록을 3개 이상 연결하는 디저트 테마 퍼즐 게임입니다. 보드 처리, 연쇄 제거, 특수 블록, 장애물과 레벨 데이터 구성을 구현했습니다.
-
-- 사용 기술: TypeScript, Phaser 3
-- [GitHub 저장소](https://github.com/aile1492/sweet-crunch)
-
-### 2048 Puzzle
-
-같은 숫자 블록을 합쳐 더 큰 숫자를 만드는 퍼즐 게임입니다. 이동과 합치기 규칙, 여러 게임 모드, 화면 상태 관리와 테스트 가능한 게임 로직 분리를 구현했습니다.
-
-- 사용 기술: Godot, GDScript
-- [웹에서 실행](https://aile1492.github.io/2048-puzzle-web) · [GitHub 저장소](https://github.com/aile1492/2048-puzzle)
-
-[게임 프로젝트 상세 설명](docs/projects/supporting-game-projects.md)
-
-## AI 개발 도구
-
-### Game QA Agent
-
-`Sweet Crunch`의 100개 레벨을 대상으로 규칙 검사, Seed 기반 Simulation, 실제 Browser 실행과 코드 근거 검색을 한 요청으로 조정하는 QA 자동화 도구입니다.
-
-- 시작 상태 10,000개 검사, 전체 Run과 Replay 각 1,000개 수행
-- 개발용 오류 사례 16개에서 Precision·Recall 100%
-- 같은 결과를 유지하면서 사용자 조작 단계를 8회에서 1회로 감소
-- 문서의 500개 레벨 표기와 실제 100개 레벨의 불일치를 찾아 수정하고 회귀 검사로 보존
-- 사용 기술: TypeScript, Playwright, OpenAI Responses API, GitHub Actions
-- [상세 문서](docs/projects/game-qa-agent.md) · [Notion 사례](https://aile1492.notion.site/Game-QA-Agent-QA-3c513eca658781709d09e16b1645dbf1) · [GitHub 저장소](https://github.com/aile1492/game-qa-agent) · [CI 실행 결과](https://github.com/aile1492/game-qa-agent/actions/workflows/qa.yml)
-
-### Code Search Agent
-
-질문과 관련된 코드 파일과 함수를 찾아 코드 근거와 함께 답변하는 검색 도구입니다. 코드를 의미 있는 단위로 나누고, 질문과 가까운 코드를 찾은 뒤 AI가 관련성을 다시 확인합니다.
-
-- 사용 기술: Python, FastAPI, LangGraph, Tree-sitter, ChromaDB, Next.js, TypeScript
-- [상세 문서](docs/projects/code-search-agent.md) · [GitHub 저장소](https://github.com/aile1492/code-search-agent)
-
-### AI Research Agent
-
-복잡한 질문을 작은 조사 항목으로 나누고, 웹 검색과 페이지 읽기, 분석과 보고서 작성을 단계적으로 진행하는 조사 보조 도구입니다.
-
-- 사용 기술: Python, FastAPI, LangGraph, LangChain, Tavily, Jina Reader, Next.js, TypeScript
-- [상세 문서](docs/projects/ai-research-agent.md) · [실행 화면](https://ai-research-agent-nine-ashy.vercel.app) · [GitHub 저장소](https://github.com/aile1492/ai-research-agent)
-
-### Game Content Automation Factory
-
-기획서 해석, 데이터 작성, 클라이언트와 서버 코드 초안 생성, 등록 파일 확인을 하나의 작업 흐름으로 묶은 게임 콘텐츠 제작 자동화 설계입니다.
-
-- 사용 기술: Python, Tkinter, JavaScript, C++
-- [상세 문서](docs/projects/game-content-automation-factory.md)
-
-### Game Content Knowledge Agent
-
-AI가 참고할 수 있는 자료와 자동화하면 안 되는 영역을 구분한 게임 콘텐츠 제작 절차입니다. 확률, 보상, 경제 수치와 실제 리소스는 자동 생성 대상에서 제외합니다.
-
-- [상세 문서](docs/projects/game-content-knowledge-agent.md)
-
-### UE5 Pipeline Health Agent: 보조 프로젝트
-
-Unreal Engine 5 공식 샘플의 설정과 로그를 읽기 전용으로 확인하고 위험 신호를 보고서로 정리한 프로젝트 점검 도구입니다.
-
-![UE5 Pipeline Health Agent 보고서](assets/ue5_stackobot_report_overview.png)
-
-- Epic의 Stack O Bot 공식 샘플 분석
-- `AutomationTool ExitCode=1`과 `BUILD FAILED` 탐지
-- HTML, Markdown, JSON 보고서 생성
-- 자동화 테스트 11개 통과
-- Unreal Engine 5는 주력 실무가 아닌 개인 학습·도구 제작 경험
-
-[상세 문서](docs/projects/ue5-pipeline-health-agent.md) · [GitHub 저장소](https://github.com/aile1492/ue5-pipeline-health-agent)
+---
 
 ## 사용 기술
 
-- **실무 주력:** C++, JavaScript, TypeScript, Cocos Creator
-- **게임 제작:** Godot, GDScript, Phaser 3, ComfyUI
-- **AI 개발 도구:** Python, FastAPI, LangGraph, Next.js
-- **AI 협업:** Claude, Gemini, Codex
-- **개발 환경 분석:** Unreal Engine 5 공식 샘플
-
-## 경험 범위와 공개 원칙
-
-- Word Bloom은 기획부터 Google Play 출시까지 진행한 대표 개인 게임 프로젝트입니다.
-- Sweet Crunch와 2048 Puzzle은 AI 협업 게임 제작 경험을 보여주는 개인 프로젝트입니다.
-- Unreal Engine 5는 주력 실무 경험이 아니라 공식 샘플을 분석한 보조 프로젝트 경험입니다.
-- Python은 주력 실무 언어라기보다 AI 개발 도구를 만들며 활용 범위를 넓힌 언어입니다.
-- 회사 내부 소스, 운영 데이터, 확률·보상·경제 수치, 실제 내부 파일명은 공개하지 않습니다.
+- **AI Tooling & QA 자동화**: Python, TypeScript, Playwright, ADB, MCP, LangGraph, FastAPI, Tree-sitter, ChromaDB, GitHub Actions, Claude / Codex / Gemini
+- **실무 주력 (8년+)**: C++, JavaScript, TypeScript, Cocos Creator, Visual Studio, Android Studio, Xcode
+- **성능 · 릴리즈**: OpenSL/PCM 오디오 최적화, Android ETC1, JS/V8 메모리 누수 분석, 번들 분할, CDN 핫업데이트
+- **개인 게임 제작 · 보조**: Godot 4, GDScript, Phaser 3, ComfyUI, Unreal Engine 5 공식 샘플 분석(보조)
 
 ## 링크
 
