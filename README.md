@@ -7,7 +7,7 @@
 ## 한눈에 보는 핵심 성과
 
 - **무인 실기기 회귀 QA 자동화**: 앱·소스 무수정 ADB raw 캡처(약 4배 가속) + 0-토큰 결정론 코어 + 예산형 AI 게이트로 AI 단독 자동화 대비 작업 시간 **30% 단축**
-- **저사양 Android/Fire TV 최적화 (실제 스토어 배포 완료)**: 메모리 **400MB → 240MB(40%↓)**, 첫 로비 진입 **10.5초 → 약 5초(약 52%↓)**
+- **저사양 Android/Fire TV 최적화 (실제 스토어 배포 완료)**: 메모리 **400MB → 240MB(40%↓)**, 초기 부팅(`Displayed`) **10.5~11.6초 → 6.3~7.0초(약 40%↓)**
 - **재현 가능한 QA·포팅 에이전트**: `Game QA Agent`(10,000 보드 감사, 1,000 Run/Replay 100%, 조작 8→1회, CI 통과) 및 `Cocos Creator Porting Agent & MCP` 구현
 - **장기 라이브 게임 개발 & 단독 출시**: 8년 7개월 상용 클라이언트(Cocos/JS)·서버(C++) 50종+ 출시, 개인 게임 `Word Bloom` Google Play 출시
 
@@ -52,12 +52,12 @@
 ## 2. 저사양 디바이스 성능 · 안정성 최적화 (실무, 스토어 배포 완료)
 
 ### Android · Fire TV 메모리 · 로딩 · ANR 최적화
-1~2GB 저사양 기기에서 발생한 메모리 누적, 오디오 종료 ANR, 10.5초 초기 진입 지연을 3개 계층에서 개선하고 실제 스토어에 배포했습니다.
+1~2GB 저사양 기기에서 발생한 메모리 누적, 오디오 종료 ANR, 10.5~11.6초 초기 부팅 지연을 3개 계층에서 개선하고 실제 스토어에 배포했습니다.
 
 - **C++ Android 계층**: OpenSL 오디오 종료를 전용 직렬 teardown 워커로 분리, PCM 캐시 16MiB 바이트 상한 LRU 도입
 - **JS 수명주기 계층**: 공용 UI·사운드·노드 풀러 및 200여 개 콘텐츠 스크립트의 누수 패턴 전수 감사·수정
 - **에셋·로딩 계층**: Android ETC1 압축 자동 토글·복원, 빈 아틀라스 방지 가드, 초기 스크립트 로딩 분할
-- **성과**: 메모리 **400MB → 240MB(40%↓)**, 첫 로비 진입 **10.5초 → 약 5초(약 52%↓)**, **스토어 배포 완료**
+- **성과**: 메모리 **400MB → 240MB(40%↓)**, 초기 부팅(`Displayed`) **10.5~11.6초 → 6.3~7.0초(약 40%↓)**, **스토어 배포 완료**
 - [상세 사례 문서](docs/projects/low-ram-mobile-tv-optimization.md)
 
 ---
@@ -81,7 +81,7 @@
 - [Google Play](https://play.google.com/store/apps/details?id=com.wordbloom.game) · [GitHub 저장소](https://github.com/aile1492/word-bloom)
 
 ### Sweet Crunch & 2048 Puzzle
-- **Sweet Crunch**: TypeScript, Phaser 3 기반 5단계 규칙 조합 100레벨 매치-3 (`Game QA Agent` 테스트 대상) → [GitHub](https://github.com/aile1492/sweet-crunch)
+- **Sweet Crunch**: TypeScript, Phaser 3 기반 5단계 규칙 조합 100레벨 매치-3 (`Game QA Agent` 테스트 대상) → [웹에서 실행](https://aile1492.github.io/sweet-crunch/) · [GitHub](https://github.com/aile1492/sweet-crunch)
 - **2048 Puzzle**: Godot 4.6 정적 타입 GDScript, 로직·화면 분리 및 단위 테스트 → [웹 실행](https://aile1492.github.io/2048-puzzle-web) · [GitHub](https://github.com/aile1492/2048-puzzle)
 - [게임 프로젝트 상세 설명](docs/projects/supporting-game-projects.md)
 

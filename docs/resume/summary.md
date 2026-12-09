@@ -11,7 +11,7 @@
 ## 핵심 성과
 
 - **무인 실기기 회귀 QA 자동화**: 앱 무수정 ADB raw 캡처(약 4배 가속) + 0-토큰 결정론 코어 + 예산형 AI 게이트로 AI 단독 자동화 대비 작업 시간 **30% 단축**
-- **저사양 Android/Fire TV 성능·ANR 최적화 (스토어 배포 완료)**: OpenSL 오디오 스레드 분리, PCM 16MiB LRU, JS 누수 정리, ETC1 자동 토글, 초기 스크립트 분할로 메모리 **400MB → 240MB(40%↓)**, 첫 로비 진입 **10.5초 → 약 5초(약 52%↓)**
+- **저사양 Android/Fire TV 성능·ANR 최적화 (스토어 배포 완료)**: OpenSL 오디오 스레드 분리, PCM 16MiB LRU, JS 누수 정리, ETC1 자동 토글, 초기 스크립트 분할로 메모리 **400MB → 240MB(40%↓)**, 초기 부팅(`Displayed`) **10.5~11.6초 → 6.3~7.0초(약 40%↓)**
 - **재현 가능한 QA·포팅 에이전트**: `Game QA Agent`(10,000 보드 감사, 1,000 Run/Replay 100%, 조작 8→1회, CI 통과) 및 `Cocos Creator Porting Agent & MCP` 구현
 - **장기 라이브 운영 & 단독 출시**: 상용 게임 클라이언트(Cocos/JS)·서버(C++) 8년 7개월, 콘텐츠 50종+ 출시, 개인 게임 `Word Bloom` Google Play 출시
 
@@ -27,7 +27,7 @@
 독립 TypeScript Porting Agent(분석·변경안·승인 확인·Worklog)와 Cocos Creator MCP(리소스 조회·공식 Web 빌드·Chrome 오류 수집)를 분리 설계해 반복 가능한 엔진 버전업 프로토타입을 구현했습니다.
 
 ### 저사양 Android/Fire TV 메모리·로딩·ANR 최적화
-C++ 오디오 teardown 워커 분리·PCM 16MiB LRU, 공용·콘텐츠 JS 누수 수정, ETC1 자동 토글, 초기 스크립트 분할을 적용해 메모리 40% 절감 및 초기 진입 52% 단축 후 실제 스토어에 배포했습니다.
+C++ 오디오 teardown 워커 분리·PCM 16MiB LRU, 공용·콘텐츠 JS 누수 수정, ETC1 자동 토글, 초기 스크립트 분할을 적용해 메모리 40% 절감 및 초기 부팅 약 40%(약 4.5초) 단축 후 실제 스토어에 배포했습니다.
 
 ### Word Bloom · Code Search Agent · AI Research Agent
 Godot 4 단어 퍼즐 `Word Bloom` 기획~Google Play 단독 출시, Tree-sitter·ChromaDB·LangGraph 기반 코드 검색 에이전트와 자율 리서치 에이전트 구현 및 배포.

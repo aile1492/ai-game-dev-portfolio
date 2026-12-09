@@ -24,7 +24,7 @@
 - 규칙을 조합해 레벨을 만드는 데이터 구조
 - TypeScript와 Phaser 3 사용
 
-[GitHub 저장소](https://github.com/aile1492/sweet-crunch)
+[웹에서 실행](https://aile1492.github.io/sweet-crunch/) · [GitHub 저장소](https://github.com/aile1492/sweet-crunch)
 
 ## 2048 Puzzle
 
