@@ -30,13 +30,13 @@
 C++ 오디오 스레드 분리·PCM 16MiB LRU, JS 수명주기 누수 수정, Android ETC1 자동 토글, 초기 스크립트 분할을 적용해 메모리 40% 감소와 초기 부팅 약 40% 단축 후 실제 스토어에 배포했습니다.
 
 ### Word Bloom · Code Search Agent · AI Research Agent
-Godot 4 단어 퍼즐 `Word Bloom` 기획부터 Google Play 출시까지 1인 완주. Tree-sitter·ONNX Runtime·ChromaDB 기반 코드 검색 에이전트와 LangGraph 자율 리서치 에이전트 구현 및 배포.
+Godot 4 단어 퍼즐 `Word Bloom` 기획부터 Google Play 출시까지 1인 완주. Tree-sitter·ChromaDB·LangGraph 기반 코드 검색 에이전트와 LangGraph 자율 리서치 에이전트 구현 및 배포.
 
 ---
 
 ## 사용 기술
 
-- **AI Tooling · QA**: Python, TypeScript, Playwright, ADB, MCP, LangGraph, FastAPI, Tree-sitter, ChromaDB, ONNX Runtime, GitHub Actions, Claude · Codex · Gemini
+- **AI Tooling · QA**: Python, TypeScript, Playwright, ADB, MCP, LangGraph, FastAPI, Tree-sitter, ChromaDB, GitHub Actions, Claude · Codex · Gemini
 - **클라이언트 · 서버 (8년+)**: C++, JavaScript, TypeScript, Cocos Creator, Visual Studio, Android Studio, Xcode
 - **성능 최적화**: OpenSL 오디오, PCM LRU, Android ETC1, JS 메모리 분석, 초기 스크립트 분할
 - **개인 게임 제작**: Godot 4, GDScript, Phaser 3, ComfyUI
