@@ -36,10 +36,9 @@ Godot 4 단어 퍼즐 `Word Bloom` 기획~Google Play 단독 출시, Tree-sitter
 
 - **AI Tooling & QA 자동화**: Python, TypeScript, Playwright, ADB, MCP, LangGraph, FastAPI, Tree-sitter, ChromaDB, GitHub Actions, Claude / Codex / Gemini
 - **실무 주력 (8년+)**: C++, JavaScript, TypeScript, Cocos Creator, Visual Studio, Android Studio, Xcode
-- **성능 · 릴리즈**: OpenSL/PCM 오디오 최적화, Android ETC1, JS/V8 메모리 누수 분석, 번들 분할, CDN 핫업데이트
-- **개인 게임 제작 · 보조**: Godot 4, GDScript, Phaser 3, ComfyUI, Unreal Engine 5 공식 샘플 분석(보조)
+- **성능 · 릴리즈**: OpenSL/PCM 오디오 최적화, Android ETC1, JS/V8 메모리 누수 분석, 번들 분할
+- **개인 게임 제작 · 보조**: Godot 4, GDScript, Phaser 3, ComfyUI
 
 ## 공개 원칙
 
-- Unreal Engine 5는 공식 샘플 로그·설정 점검 도구를 만든 보조 프로젝트 경험입니다.
 - 사내 소스 코드, 서비스·파일명, 확률·보상·경제 수치, 내부 운영 데이터는 공개하지 않습니다.
