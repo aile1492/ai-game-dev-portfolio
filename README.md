@@ -62,11 +62,10 @@
 
 ---
 
-## 3. 공개 AI 도구 (코드 검색 · 리서치 · 엔진 로그 점검)
+## 3. 공개 AI 도구 (코드 검색 · 리서치)
 
 - **Code Search Agent**: Tree-sitter 다언어 구조 청킹 + ChromaDB 의미 검색 + AI Rerank + SSE 스트리밍 → [상세 문서](docs/projects/code-search-agent.md) · [GitHub](https://github.com/aile1492/code-search-agent)
 - **AI Research Agent**: LangGraph StateGraph 5단계 자율 조사 + 반복 상한·재시도·폴백 + Vercel/Render 배포 → [상세 문서](docs/projects/ai-research-agent.md) · [라이브 데모](https://ai-research-agent-nine-ashy.vercel.app) · [GitHub](https://github.com/aile1492/ai-research-agent)
-- **UE5 Pipeline Health Agent (보조 프로젝트)**: Epic `Stack O Bot` 공식 샘플의 설정·로그 읽기 전용 점검(`ExitCode=1` 탐지, pytest 11개 통과). Unreal Engine 실무 경력이 아닌 개인 학습·도구 제작 경험 → [상세 문서](docs/projects/ue5-pipeline-health-agent.md) · [GitHub](https://github.com/aile1492/ue5-pipeline-health-agent)
 
 ---
 
@@ -91,8 +90,8 @@
 
 - **AI Tooling & QA 자동화**: Python, TypeScript, Playwright, ADB, MCP, LangGraph, FastAPI, Tree-sitter, ChromaDB, GitHub Actions, Claude / Codex / Gemini
 - **실무 주력 (8년+)**: C++, JavaScript, TypeScript, Cocos Creator, Visual Studio, Android Studio, Xcode
-- **성능 · 릴리즈**: OpenSL/PCM 오디오 최적화, Android ETC1, JS/V8 메모리 누수 분석, 번들 분할, CDN 핫업데이트
-- **개인 게임 제작 · 보조**: Godot 4, GDScript, Phaser 3, ComfyUI, Unreal Engine 5 공식 샘플 분석(보조)
+- **성능 · 릴리즈**: OpenSL/PCM 오디오 최적화, Android ETC1, JS/V8 메모리 누수 분석, 번들 분할
+- **개인 게임 제작 · 보조**: Godot 4, GDScript, Phaser 3, ComfyUI
 
 ## 링크
 
