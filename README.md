@@ -19,7 +19,20 @@
 
 ---
 
-## 1. AI 개발 · QA 자동화 대표 프로젝트
+## 1. 실무 핵심 성과 · 성능 최적화 & 라이브 운영
+
+### 저사양 Android · Fire TV 메모리 · 부팅 · ANR 최적화 *(실무 · 단독 수행 · 스토어 배포 완료)*
+1–2GB 저사양 기기의 메모리 누적, 오디오 ANR, 초기 부팅 지연을 C++ 오디오·JS 수명주기·에셋 로딩 3개 계층에서 해결해 스토어에 배포했습니다.  
+실기기 기준 메모리를 **약 400MB → 240MB(40% 감소)**, 초기 부팅을 **약 11초 → 6.5초(약 40% 단축)**로 개선했습니다.
+
+- [상세 사례 문서](docs/projects/low-ram-mobile-tv-optimization.md) · [Notion 상세](https://aile1492.notion.site/43113eca65878180884ac399a004529c)
+
+### 상용 게임 클라이언트 · 서버 개발 및 운영 *(2018.06 ~ 현재 · 8년 7개월)*
+Cocos Creator(JavaScript) 클라이언트와 C++ 서버로 50종 이상의 상용 콘텐츠를 개발하고, Android·Amazon Fire TV·iOS/tvOS·Web 멀티플랫폼 스토어 배포를 운영했습니다.
+
+---
+
+## 2. AI 개발 · QA 자동화 대표 프로젝트
 
 ### ① 무인 실기기 회귀 QA 자동화 *(실무 · 단독 설계·구현)*
 저사양 Android·Fire TV 실기기에서 앱을 수정하지 않고 장시간 회귀 테스트와 메모리 수집을 자동화했습니다.  
@@ -46,19 +59,6 @@
 Claude·Codex·Gemini를 설계·구현·교차 리뷰로 나눠 대규모 레거시 코드베이스의 반복 작업을 줄였습니다.
 
 - [멀티에이전트 워크플로](docs/projects/multi-agent-dev-workflow.md) · [자동화 설계 문서](docs/projects/game-content-automation-factory.md) · [운영 규칙](docs/projects/game-content-knowledge-agent.md) · [Notion 상세](https://aile1492.notion.site/43113eca6587818fbcecf3f109d32c11)
-
----
-
-## 2. 실무 핵심 성과 · 성능 최적화 & 라이브 운영
-
-### 저사양 Android · Fire TV 메모리 · 부팅 · ANR 최적화 *(실무 · 단독 수행 · 스토어 배포 완료)*
-1–2GB 저사양 기기의 메모리 누적, 오디오 ANR, 초기 부팅 지연을 C++ 오디오·JS 수명주기·에셋 로딩 3개 계층에서 해결해 스토어에 배포했습니다.  
-실기기 기준 메모리를 **약 400MB → 240MB(40% 감소)**, 초기 부팅을 **약 11초 → 6.5초(약 40% 단축)**로 개선했습니다.
-
-- [상세 사례 문서](docs/projects/low-ram-mobile-tv-optimization.md) · [Notion 상세](https://aile1492.notion.site/43113eca65878180884ac399a004529c)
-
-### 상용 게임 클라이언트 · 서버 개발 및 운영 *(2018.06 ~ 현재 · 8년 7개월)*
-Cocos Creator(JavaScript) 클라이언트와 C++ 서버로 50종 이상의 상용 콘텐츠를 개발하고, Android·Amazon Fire TV·iOS/tvOS·Web 멀티플랫폼 스토어 배포를 운영했습니다.
 
 ---
 
